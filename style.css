@@ -1,0 +1,239 @@
+/* Reset + box-sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Page container */
+.grp1{
+    background-color: #000;
+    margin-top: -7%;
+    padding: 80px 20px;
+    color: #fff;
+}
+
+/* Top navigation row */
+.txt{
+    display: flex;
+    gap: 30px;
+    font-size: larger;
+    padding-left: 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.logo{
+    display: flex;
+    margin-top: 3%;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo h1{
+    color: red;
+    font-size: 1.4rem;
+}
+
+.txt a{
+    color: white;
+    text-decoration: none;
+}
+
+.search{
+    margin-left: auto; /* push the search to the right in wide layouts */
+}
+
+.search button{
+    margin-left: 0;
+    width: auto;
+    padding: 8px 14px;
+    height: auto;
+    margin-top: 0;
+    cursor: pointer;
+    border-radius: 6px;
+    border: none;
+    background: #222;
+    color: #fff;
+}
+
+/* Hero / intro */
+.txt2{
+    padding-top: 80px;
+    text-align: center;
+}
+
+.txt2 h1{
+    color: white;
+    font-size: clamp(28px, 6vw, 70px);
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.txt2 p{
+    color: white;
+    padding-top: 30px;
+    font-size: clamp(16px, 3vw, 30px);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.txt2 button{
+    display: inline-block;
+    margin: 30px auto 0;
+    color: white;
+    background-color: red;
+    width: auto;
+    padding: 12px 20px;
+    margin-top: 30px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: none;
+}
+
+.ont{
+    color: white;
+    margin-top: 40px;
+}
+
+.ont hr{
+    border: 1px solid red;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.dis{
+    display: flex;
+    margin-top: 35px;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.dis img{
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.star{
+    color: yellow;
+    padding: 8px 12px;
+    background-color: rgba(10, 10, 10, 0.9);
+    display: flex;
+    gap: 8px;
+    margin-left: 260px;
+    margin-top: 20px;
+    border-radius: 10px;
+    position: absolute;
+}
+
+.star h2{
+    margin: 0;
+    font-size: 18px;
+}
+.atall{
+    display: flex;
+    gap: 45px;
+}
+
+.title{
+    background-color: rgba(81, 78, 78, 0.95);
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.title h1{
+    font-size: 1.1rem;
+    margin-left: 0;
+    padding-top: 10px;
+}
+
+.ano2{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.ano2 p{
+    color: red;
+    background-color: rgba(89, 8, 8, 0.6);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.ano2 h3{
+    margin: 0;
+    color: gray;
+}
+
+.title p{
+    margin-top: 12px;
+}
+
+.title button{
+    background-color: transparent;
+    border: 1px solid red;
+    margin-top: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #d11d1d;
+    width: 100%;
+    max-width: 300px;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.title button:hover{
+    background: #d03434;
+    color: #fff;
+    border-color: #d03434;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+    .grp1{ padding: 60px 16px; }
+    .txt{ justify-content: center; }
+    .search{ margin-left: 0; }
+    .txt2{ padding-top: 60px; }
+    .dis{ justify-content: center; }
+    .title{ margin: 0 auto; }
+}
+
+@media (max-width: 480px) {
+    .grp1{ padding: 40px 12px; }
+    .txt{ gap: 12px; flex-direction: column; align-items: center; }
+    .logo{ justify-content: center; }
+    .logo h1{ font-size: 1.1rem; }
+    .txt2 h1{ font-size: clamp(22px, 8vw, 40px); }
+    .txt2 p{ font-size: 14px; }
+    .title button{ max-width: 100%; }
+    .search button{ width: 100%; }
+    .dis{ flex-direction: column; align-items: center; }
+    .star{ position: static; }
+}
+
+/* Mobile menu toggle: hide links by default on very small screens, show via .open */
+.menu-toggle{
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .menu-toggle{ display: inline-block; margin-left: 12px; }
+    /* hide the nav links until menu toggled */
+    .txt{ display: none; width: 100%; }
+    .txt.open{ display: flex; flex-direction: column; gap: 12px; align-items: center; padding-top: 12px; }
+    .txt a{ padding: 8px 12px; display: inline-block; }
+}
